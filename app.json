@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "4 Fälle",
+    "slug": "die-vier-faelle",
+    "version": "1.1.1",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#333333"
+    },
+    "ios": {
+      "bundleIdentifier": "com.ahmousavi.dievierfaelle",
+      "buildNumber": "12",
+      "supportsTablet": true,
+      "icon": "./assets/icon.png",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.ahmousavi.dievierfaelle",
+      "versionCode": 1,
+      "icon": "./assets/icon.png",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "permissions": [
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-audio",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#333333",
+          "dark": {
+            "backgroundColor": "#333333"
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "eb643f40-aa61-4361-a291-fe5c1a71d278"
+      }
+    },
+    "owner": "ahmousavi39"
+  }
+}
