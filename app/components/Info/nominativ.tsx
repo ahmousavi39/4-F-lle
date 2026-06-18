@@ -2,42 +2,50 @@ import React from 'react';
 import { Text, View, StyleSheet, ScrollView, SafeAreaView } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme';
+import { useTranslation } from '../../i18n/useTranslation';
+import { useRTL } from '../../i18n/useTranslation';
 
 export function NominativInfo() {
   const { theme } = useTheme();
   const styles = getStyles(theme);
+  const t = useTranslation();
+  const { dirStyle } = useRTL();
   
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={styles.container}>
-        <Text style={styles.title}>📖 Was ist der Nominativ?</Text>
-        <Text style={styles.text}>Der Nominativ ist <Text style={styles.bold}>die Grundform</Text> eines Wortes. Er zeigt, <Text style={styles.bold}>wer</Text> oder <Text style={styles.bold}>was</Text> etwas tut.</Text>
-        <Text style={styles.example}>Beispiele:</Text>
-        <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>Der</Text> Hund rennt. (<Text style={styles.bold}>Wer</Text> rennt? → <Text style={styles.bold}>Der Hund</Text>)</Text>
-        <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>Die</Text> Frau lacht. (<Text style={styles.bold}>Wer</Text> lacht? → <Text style={styles.bold}>Die Frau</Text>)</Text>
+      <SafeAreaView style={[styles.container, dirStyle]}>
+        <Text style={styles.title}>{t.nominativTitle}</Text>
+        <Text style={styles.text}>{t.nominativExplanation}</Text>
+        <Text style={styles.example}>{t.examples}</Text>
+        <View style={{ direction: 'ltr' }}>
+          <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>Der</Text> Hund rennt. (<Text style={styles.bold}>Wer</Text> rennt? → <Text style={styles.bold}>Der Hund</Text>)</Text>
+          <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>Die</Text> Frau lacht. (<Text style={styles.bold}>Wer</Text> lacht? → <Text style={styles.bold}>Die Frau</Text>)</Text>
+        </View>
 
-        <Text style={styles.example}>Wichtige Verben:</Text>
-        <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>sein</Text> → Er <Text style={styles.bold}>ist</Text> ein Lehrer.</Text>
-        <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>werden</Text> → Sie <Text style={styles.bold}>wird</Text> Ärztin.</Text>
-        <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>bleiben</Text> → Er <Text style={styles.bold}>bleibt</Text> mein Freund.</Text>
+        <Text style={styles.example}>{t.importantVerbs}</Text>
+        <View style={{ direction: 'ltr' }}>
+          <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>sein</Text> → Er <Text style={styles.bold}>ist</Text> ein Lehrer.</Text>
+          <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>werden</Text> → Sie <Text style={styles.bold}>wird</Text> Ärztin.</Text>
+          <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>bleiben</Text> → Er <Text style={styles.bold}>bleibt</Text> mein Freund.</Text>
+        </View>
 
         <View style={styles.table}>
           <View style={styles.rowHeader}>
-            <Text style={styles.cellHeader}>Artikel</Text>
-            <Text style={styles.cellHeader}>Maskulin</Text>
-            <Text style={styles.cellHeader}>Feminin</Text>
-            <Text style={styles.cellHeader}>Neutrum</Text>
-            <Text style={styles.cellHeader}>Plural</Text>
+            <Text style={styles.cellHeader}>{t.articleHeader}</Text>
+            <Text style={styles.cellHeader}>{t.masculine}</Text>
+            <Text style={styles.cellHeader}>{t.feminine}</Text>
+            <Text style={styles.cellHeader}>{t.neuter}</Text>
+            <Text style={styles.cellHeader}>{t.plural}</Text>
           </View>
           <View style={styles.row}>
-            <Text style={styles.cell}>Bestimmt</Text>
+            <Text style={styles.cell}>{t.definite}</Text>
             <Text style={styles.cell}>der</Text>
             <Text style={styles.cell}>die</Text>
             <Text style={styles.cell}>das</Text>
             <Text style={styles.cell}>die</Text>
           </View>
           <View style={styles.row}>
-            <Text style={styles.cell}>Unbestimmt</Text>
+            <Text style={styles.cell}>{t.indefinite}</Text>
             <Text style={styles.cell}>ein</Text>
             <Text style={styles.cell}>eine</Text>
             <Text style={styles.cell}>ein</Text>
@@ -114,6 +122,7 @@ function getStyles(theme) {
       borderColor: theme.border,
       borderRadius: 10,
       overflow: "hidden",
+      direction: 'ltr',
     },
     rowHeader: {
       flexDirection: "row",

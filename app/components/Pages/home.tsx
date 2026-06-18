@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Alert, Modal, StyleSheet, Text, TouchableHighlight, View, ScrollView, Dimensions, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, TouchableHighlight, View, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useAppDispatch, useAppSelector } from '../../hook';
@@ -7,9 +7,8 @@ import { loadData, selectData } from '../../../features/item/itemSlice';
 import { loadLanguage, selectLanguage, loadSoundSettings } from '../../../features/settings/settingsSlice';
 import { MaterialIcons, Ionicons, FontAwesome5, Entypo, FontAwesome } from '@expo/vector-icons';
 import { useTheme } from '../../theme';
-import { SelectList } from 'react-native-dropdown-select-list';
-import { setLanguage } from '../../../features/settings/settingsSlice';
-import { getItem, putItem } from '../../services/AsyncStorage';
+import { useTranslation } from '../../i18n/useTranslation';
+import { useRTL } from '../../i18n/useTranslation';
 
 const BG_SIZE = 2000; // fixed big background size
 const ICON_COUNT = 500;
@@ -120,78 +119,20 @@ export function Home() {
   const { theme } = useTheme();
   const styles = getStyles(theme);
   const language = useAppSelector(selectLanguage);
-  const [modalVisible, setModalVisible] = useState(false);
-  const [showLangModal, setShowLangModal] = useState(false);
+  const t = useTranslation();
+  const { dirStyle } = useRTL();
   const [hasSeenTabIcon, setHasSeenTabIcon] = useState<boolean | null>(null);
-  
-  const lanData = useMemo(
-    () => require('../../../assets/languages.json'), // better to keep language list separate
-    []
-  );
 
   useEffect(() => {
     dispatch(loadData());
     dispatch(loadLanguage());
     dispatch(loadSoundSettings());
-    (async () => {
-      const seen = await getItem('hasSeenLanguage');
-      if (!seen) setModalVisible(true);
-    })();
   }, []);
-
-  const toSelectLanguage = async (lang) => {
-    dispatch(setLanguage({ key: lang }));
-    await putItem('hasSeenLanguage', true);
-  }
-
-  const handleFinishLanguageSelection = () => {
-    setModalVisible(false);
-  }
 
   return (
     <>
       <SafeAreaProvider>
-        <SafeAreaView style={styles.container}>
-
-          <Modal
-            animationType="fade"
-            transparent={true}
-            visible={modalVisible}
-            onRequestClose={() => {
-              Alert.alert('Modal has been closed.');
-              setModalVisible(!modalVisible);
-            }}>
-            <View style={styles.centeredView}>
-              <View style={styles.modalView}>
-                <View style={styles.modalText}>
-                  <SelectList
-                    setSelected={(lang) => toSelectLanguage(lang)}
-                    data={lanData}
-                    boxStyles={styles.input}
-                    dropdownStyles={styles.dropdown}
-                    inputStyles={styles.selectionText}
-                    dropdownTextStyles={styles.selectionText}
-                    searchicon={<View style={styles.searchIconContainer}><FontAwesome name="search" size={16} color={theme.inputText} /></View>}
-                    arrowicon={<FontAwesome name="chevron-down" size={14} color={theme.text} />}
-                    closeicon={<FontAwesome name="chevron-up" size={14} color={theme.text} />}
-                    search={true}
-                    searchPlaceholder=""
-                    placeholder="Sprache auswählen"
-                    save="key"
-                  />
-                </View>
-                <View style={styles.buttonContainer}>
-                  <TouchableOpacity onPress={handleFinishLanguageSelection}>
-                    <View style={styles.cancle}>
-                      <Text style={styles.cancleText}>Fertig</Text>
-                    </View>
-                  </TouchableOpacity>
-
-                </View>
-              </View>
-            </View>
-          </Modal>
-
+        <SafeAreaView style={[styles.container, dirStyle]}>
 
           {/* Background icons */}
           <BackgroundIcons theme={theme} styles={styles} />
@@ -199,23 +140,23 @@ export function Home() {
           <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}>
             <View style={styles.row}>
               <TouchableHighlight underlayColor={'transparent'} style={styles.touchableHighlight} onPress={() => navigation.navigate("Dativ" as never)}>
-                <View style={styles.dativ}><Text style={styles.text}>Dativ</Text><Text style={styles.text}>(Wem?)</Text></View>
+                <View style={styles.dativ}><Text style={styles.text}>Dativ</Text><Text style={styles.text}>{t.dativQuestion}</Text></View>
               </TouchableHighlight>
               <TouchableHighlight underlayColor={'transparent'} style={styles.touchableHighlight} onPress={() => navigation.navigate("Akkusativ" as never)}>
-                <View style={styles.akkusativ}><Text style={styles.text}>Akkusativ</Text><Text style={styles.text}>(Wen oder was?)</Text></View>
+                <View style={styles.akkusativ}><Text style={styles.text}>Akkusativ</Text><Text style={styles.text}>{t.akkusativQuestion}</Text></View>
               </TouchableHighlight>
             </View>
             <View style={styles.row}>
               <TouchableHighlight underlayColor={'transparent'} style={styles.touchableHighlight} onPress={() => navigation.navigate("Nominativ" as never)}>
-                <View style={styles.nominativ}><Text style={styles.text}>Nominativ</Text><Text style={styles.text}>(Wer oder was?)</Text></View>
+                <View style={styles.nominativ}><Text style={styles.text}>Nominativ</Text><Text style={styles.text}>{t.nominativQuestion}</Text></View>
               </TouchableHighlight>
               <TouchableHighlight underlayColor={'transparent'} style={styles.touchableHighlight} onPress={() => navigation.navigate("Genitiv" as never)}>
-                <View style={styles.genitiv}><Text style={styles.text}>Genitiv</Text><Text style={styles.text}>(Wessen?)</Text></View>
+                <View style={styles.genitiv}><Text style={styles.text}>Genitiv</Text><Text style={styles.text}>{t.genitivQuestion}</Text></View>
               </TouchableHighlight>
             </View>
             <View style={styles.row}>
               <TouchableHighlight underlayColor={'transparent'} style={styles.touchableHighlightLarge} onPress={() => navigation.navigate("Random" as never)}>
-                <View style={styles.random}><Text style={styles.text}>Random Mix</Text></View>
+                <View style={styles.random}><Text style={styles.text}>{t.randomMix}</Text></View>
               </TouchableHighlight>
             </View>
             <View style={styles.row}>
@@ -223,7 +164,7 @@ export function Home() {
                 // Always navigate to Retry page, let the page handle empty case
                 navigation.navigate("Retry" as never);
               }}>
-                <View style={styles.random}><Text style={styles.text}>Korrigieren</Text></View>
+                <View style={styles.random}><Text style={styles.text}>{t.correct}</Text></View>
               </TouchableHighlight>
             </View>
             <View style={styles.row}>
@@ -231,7 +172,7 @@ export function Home() {
                 // Always navigate to Repeat page, let the page handle empty case
                 navigation.navigate("Repeat" as never);
               }}>
-                <View style={styles.random}><Text style={styles.text}>Wiederholen</Text></View>
+                <View style={styles.random}><Text style={styles.text}>{t.repeat}</Text></View>
               </TouchableHighlight>
             </View>
           </ScrollView>

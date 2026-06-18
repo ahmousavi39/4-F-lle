@@ -11,6 +11,8 @@ import { useAppDispatch, useAppSelector } from '../hook';
 import { TappableQuestion } from './TappableQuestion';
 // ...existing code...
 import { useTheme } from '../theme';
+import { useTranslation } from '../i18n/useTranslation';
+import { useRTL } from '../i18n/useTranslation';
 
 const correctSoundSource = require('../../assets/correct.mp3');
 const wrongSoundSource = require('../../assets/wrong.mp3');
@@ -51,6 +53,8 @@ export function QuestionRender() {
     const wrongPlayer = useAudioPlayer(wrongSoundSource);
 
     const styles = useMemo(() => getStyles(theme), [theme]);
+    const t = useTranslation();
+    const { dirStyle } = useRTL();
 
     // Computed disabled state that considers both normal disabled state and spotlight visibility
     const isButtonsDisabled = isDisabledState || isSpotlightVisible;
@@ -268,7 +272,7 @@ export function QuestionRender() {
             <SafeAreaProvider>
                 <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
                     <View style={styles.loadingContainer}>
-                        <Text style={styles.loadingText}>Loading...</Text>
+                        <Text style={[styles.loadingText, dirStyle]}>{t.loading}</Text>
                     </View>
                 </SafeAreaView>
             </SafeAreaProvider>
@@ -280,9 +284,9 @@ export function QuestionRender() {
     if (isQuestionNotLeft) {
         const isRetryOrRepeatMode = tabName === "RETRY" || tabName === "REPEAT";
         const completionText = isRetryOrRepeatMode 
-            ? (tabName === "RETRY" ? "Nichts zu korrigieren!" : "Nichts zu wiederholen!")
-            : "Du hast alle Fragen in dieser Kategorie beantwortet!";
-        const buttonText = isRetryOrRepeatMode ? "Zur Hauptseite" : "Neu starten";
+            ? (tabName === "RETRY" ? t.nothingToCorrect : t.nothingToRepeat)
+            : t.allAnswered;
+        const buttonText = isRetryOrRepeatMode ? t.toHome : t.restart;
         const buttonAction = isRetryOrRepeatMode 
             ? () => navigation.navigate("Home" as never)
             : nextQuestion;
@@ -290,8 +294,8 @@ export function QuestionRender() {
         return (
             <SafeAreaProvider>
                 <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
-                    <View style={styles.completedContainer}>
-                        <Text style={styles.completedTitle}>🎉 Gut gemacht!</Text>
+                    <View style={[styles.completedContainer, dirStyle]}>
+                        <Text style={styles.completedTitle}>{t.wellDone}</Text>
                         <Text style={styles.completedText}>{completionText}</Text>
                         <Pressable style={styles.restartButton} onPress={buttonAction}>
                             <Text style={styles.restartButtonText}>{buttonText}</Text>

@@ -2,6 +2,7 @@ import React, { useState, useRef, forwardRef } from 'react';
 import { Text, TouchableOpacity, Modal, View, StyleSheet, Pressable } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { TranslationService } from '../services/TranslationService';
+import { useTranslation } from '../i18n/useTranslation';
 
 interface TappableWordProps {
   word: string;
@@ -24,6 +25,7 @@ export const TappableWord = forwardRef<View, TappableWordProps>(({
 }, ref) => {
   const [translation, setTranslation] = useState<string>('');
   const [isLoading, setIsLoading] = useState(false);
+  const t = useTranslation();
 
   const handleWordPress = async () => {
     if (targetLanguage === 'de') {
@@ -35,7 +37,7 @@ export const TappableWord = forwardRef<View, TappableWordProps>(({
       const translatedWord = await TranslationService.translateWord(word, targetLanguage);
       setTranslation(translatedWord);
     } catch (error) {
-      setTranslation('Translation failed');
+      setTranslation(t.translationFailed);
     } finally {
       setIsLoading(false);
     }
@@ -69,7 +71,7 @@ export const TappableWord = forwardRef<View, TappableWordProps>(({
         >
           <View style={styles.centeredModalContent}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Translation</Text>
+              <Text style={styles.modalTitle}>{t.translation}</Text>
               <TouchableOpacity onPress={closeModal} style={styles.closeButton}>
                 <MaterialIcons name="close" size={20} color="#333" />
               </TouchableOpacity>
@@ -78,7 +80,7 @@ export const TappableWord = forwardRef<View, TappableWordProps>(({
               <Text style={styles.originalWord}>{word}</Text>
               <MaterialIcons name="arrow-downward" size={16} color="#666" style={styles.arrowIcon} />
               <Text style={styles.translatedWord}>
-                {isLoading ? 'Translating...' : translation}
+                {isLoading ? '...' : translation}
               </Text>
             </View>
           </View>

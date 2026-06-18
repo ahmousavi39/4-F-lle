@@ -12,6 +12,8 @@ import {
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../theme';
 import { getItem, putItem } from '../services/AsyncStorage';
+import { useTranslation, formatTemplate } from '../i18n/useTranslation';
+import { useRTL } from '../i18n/useTranslation';
 
 const { width, height } = Dimensions.get('window');
 
@@ -34,37 +36,39 @@ interface SimpleTourProps {
   onNavigate?: (screen: string) => void;
 }
 
-const tourSteps: TourStep[] = [
-  {
-    id: 'welcome',
-    title: '🎯 Willkommen!',
-    description: 'Willkommen bei Die vier Fälle! Lass uns beginnen.',
-    position: 'center'
-  },
-  {
-    id: 'dativ',
-    title: '📚 Dativ',
-    description: 'Gehen wir zu den Dativ-Übungen.',
-    position: 'center',
-    action: 'dativ',
-    autoNext: true,
-    delay: 2000
-  },
-  {
-    id: 'translation',
-    title: '✨ Translation',
-    description: 'Tippe auf Wörter, um sie zu übersetzen!',
-    position: 'center',
-    hasSpotlight: true,
-    spotlightPosition: 'center'
-  }
-];
-
 export const SimpleTour: React.FC<SimpleTourProps> = ({ visible, onComplete, onSkip, onNavigate }) => {
   const { theme } = useTheme();
+  const t = useTranslation();
+  const { dirStyle } = useRTL();
   const [currentStep, setCurrentStep] = useState(0);
   const [fadeAnim] = useState(new Animated.Value(0));
   const [spotlightAnim] = useState(new Animated.Value(0));
+
+  const tourSteps: TourStep[] = [
+    {
+      id: 'welcome',
+      title: t.tourWelcomeTitle,
+      description: t.tourWelcomeDesc,
+      position: 'center'
+    },
+    {
+      id: 'dativ',
+      title: t.tourDativTitle,
+      description: t.tourDativDesc,
+      position: 'center',
+      action: 'dativ',
+      autoNext: true,
+      delay: 2000
+    },
+    {
+      id: 'translation',
+      title: t.tourTranslationTitle,
+      description: t.tourTranslationDesc,
+      position: 'center',
+      hasSpotlight: true,
+      spotlightPosition: 'center'
+    }
+  ];
 
   const currentTourStep = tourSteps[currentStep];
 
@@ -198,7 +202,7 @@ export const SimpleTour: React.FC<SimpleTourProps> = ({ visible, onComplete, onS
         <View style={styles.spotlightBorder} />
         <View style={[styles.cloudBubble, { backgroundColor: theme.sectionBackground, top: -70, left: width * 0.1 }]}>
           <Text style={[styles.cloudText, { color: theme.text }]}>
-            👆 Wörter antippen!
+            {t.tapWords}
           </Text>
           <View style={[styles.cloudArrow, { borderTopColor: theme.sectionBackground, bottom: -10, left: width * 0.15 }]} />
         </View>
@@ -214,7 +218,7 @@ export const SimpleTour: React.FC<SimpleTourProps> = ({ visible, onComplete, onS
       statusBarTranslucent
     >
       <StatusBar backgroundColor="rgba(0,0,0,0.6)" />
-      <View style={styles.overlay}>
+      <View style={[styles.overlay, dirStyle]}>
         {renderSpotlightOverlay()}
         
         <Animated.View 
@@ -236,7 +240,7 @@ export const SimpleTour: React.FC<SimpleTourProps> = ({ visible, onComplete, onS
 
           {/* Step Counter */}
           <Text style={[styles.stepCounter, { color: theme.secondary }]}>
-            {currentStep + 1} von {tourSteps.length}
+            {currentStep + 1} {t.of} {tourSteps.length}
           </Text>
 
           {/* Content */}
@@ -250,7 +254,7 @@ export const SimpleTour: React.FC<SimpleTourProps> = ({ visible, onComplete, onS
             
             {currentTourStep.autoNext && (
               <Text style={[styles.autoProgressText, { color: theme.secondary }]}>
-                ⏱️ Automatisch weiter in {Math.ceil((currentTourStep.delay || 3000) / 1000)}s...
+                {formatTemplate(t.autoNextTemplate, Math.ceil((currentTourStep.delay || 3000) / 1000))}
               </Text>
             )}
           </View>
@@ -258,7 +262,7 @@ export const SimpleTour: React.FC<SimpleTourProps> = ({ visible, onComplete, onS
           {/* Navigation Buttons */}
           <View style={styles.buttonContainer}>
             <TouchableOpacity onPress={handleSkip} style={styles.skipButton}>
-              <Text style={[styles.skipButtonText, { color: theme.secondary }]}>Überspringen</Text>
+              <Text style={[styles.skipButtonText, { color: theme.secondary }]}>{t.skip}</Text>
             </TouchableOpacity>
 
             <View style={styles.navigationButtons}>

@@ -2,51 +2,61 @@ import React from 'react';
 import { Text, View, StyleSheet, SafeAreaView } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme';
+import { useTranslation } from '../../i18n/useTranslation';
+import { useRTL } from '../../i18n/useTranslation';
 
 export function GenitivInfo() {
   const { theme } = useTheme();
   const styles = getStyles(theme);
+  const t = useTranslation();
+  const { dirStyle } = useRTL();
   
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={styles.container}>
-        <Text style={styles.title}>📖 Was ist der Genitiv?</Text>
-        <Text style={styles.text}>Der Genitiv wird hauptsächlich verwendet, um <Text style={styles.bold}>Besitz oder Zugehörigkeit</Text> eines Satzes auszudrücken. Er beantwortet die Fragen <Text style={styles.bold}>„Wessen?“</Text> oder <Text style={styles.bold}>„Von wem?“</Text>.</Text>
-        <Text style={styles.example}>Beispiele:</Text>
-       <Text style={styles.text}>{`\u2022`} Das ist das Buch <Text style={styles.bold}>des Lehrers</Text>. (<Text style={styles.bold}>Wessen</Text> Buch? → <Text style={styles.bold}>des Lehrers</Text>)</Text>
-        <Text style={styles.text}>{`\u2022`} Die Tasche <Text style={styles.bold}>meiner Schwester</Text> ist rot. (<Text style={styles.bold}>Wessen</Text> Tasche? → <Text style={styles.bold}>meiner Schwester</Text>)</Text>
+      <SafeAreaView style={[styles.container, dirStyle]}>
+        <Text style={styles.title}>{t.genitivTitle}</Text>
+        <Text style={styles.text}>{t.genitivExplanation}</Text>
+        <Text style={styles.example}>{t.examples}</Text>
+        <View style={{ direction: 'ltr' }}>
+          <Text style={styles.text}>{`\u2022`} Das ist das Buch <Text style={styles.bold}>des Lehrers</Text>. (<Text style={styles.bold}>Wessen</Text> Buch? → <Text style={styles.bold}>des Lehrers</Text>)</Text>
+          <Text style={styles.text}>{`\u2022`} Die Tasche <Text style={styles.bold}>meiner Schwester</Text> ist rot. (<Text style={styles.bold}>Wessen</Text> Tasche? → <Text style={styles.bold}>meiner Schwester</Text>)</Text>
+        </View>
 
-        <Text style={styles.example}>Wichtige Verben:</Text>
-        <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>gedenken</Text> → Wir gedenken <Text style={styles.bold}>der Verstorbenen</Text>.</Text>
-        <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>sich erinnern</Text> → Ich erinnere mich <Text style={styles.bold}>des Vorfalls</Text>.</Text>
-        <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>bedürfen</Text> → Er bedarf <Text style={styles.bold}>deiner Hilfe</Text>.</Text>
-        <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>anklagen</Text> → Sie wurde <Text style={styles.bold}>des Diebstahls</Text> angeklagt.</Text>
+        <Text style={styles.example}>{t.importantVerbs}</Text>
+        <View style={{ direction: 'ltr' }}>
+          <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>gedenken</Text> → Wir gedenken <Text style={styles.bold}>der Verstorbenen</Text>.</Text>
+          <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>sich erinnern</Text> → Ich erinnere mich <Text style={styles.bold}>des Vorfalls</Text>.</Text>
+          <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>bedürfen</Text> → Er bedarf <Text style={styles.bold}>deiner Hilfe</Text>.</Text>
+          <Text style={styles.text}>{`\u2022`} <Text style={styles.bold}>anklagen</Text> → Sie wurde <Text style={styles.bold}>des Diebstahls</Text> angeklagt.</Text>
+        </View>
 
-        <Text style={styles.example}>Präpositionen:</Text>
-        <Text style={[styles.text, styles.bold]}>{`\u2022`} anstatt</Text>
-        <Text style={[styles.text, styles.bold]}>{`\u2022`} trotz</Text>
-        <Text style={[styles.text, styles.bold]}>{`\u2022`} während</Text>
-        <Text style={[styles.text, styles.bold]}>{`\u2022`} wegen</Text>
-        <Text style={[styles.text, styles.bold]}>{`\u2022`} innerhalb</Text>
-        <Text style={[styles.text, styles.bold]}>{`\u2022`} außerhalb</Text>
+        <Text style={styles.example}>{t.prepositions}</Text>
+        <View style={{ direction: 'ltr' }}>
+          <Text style={[styles.text, styles.bold]}>{`\u2022`} anstatt</Text>
+          <Text style={[styles.text, styles.bold]}>{`\u2022`} trotz</Text>
+          <Text style={[styles.text, styles.bold]}>{`\u2022`} während</Text>
+          <Text style={[styles.text, styles.bold]}>{`\u2022`} wegen</Text>
+          <Text style={[styles.text, styles.bold]}>{`\u2022`} innerhalb</Text>
+          <Text style={[styles.text, styles.bold]}>{`\u2022`} außerhalb</Text>
+        </View>
 
         <View style={styles.table}>
           <View style={styles.rowHeader}>
-            <Text style={styles.cellHeader}>Artikel</Text>
-            <Text style={styles.cellHeader}>Maskulin</Text>
-            <Text style={styles.cellHeader}>Feminin</Text>
-            <Text style={styles.cellHeader}>Neutrum</Text>
-            <Text style={styles.cellHeader}>Plural</Text>
+            <Text style={styles.cellHeader}>{t.articleHeader}</Text>
+            <Text style={styles.cellHeader}>{t.masculine}</Text>
+            <Text style={styles.cellHeader}>{t.feminine}</Text>
+            <Text style={styles.cellHeader}>{t.neuter}</Text>
+            <Text style={styles.cellHeader}>{t.plural}</Text>
           </View>
           <View style={styles.row}>
-            <Text style={styles.cell}>Bestimmt</Text>
+            <Text style={styles.cell}>{t.definite}</Text>
             <Text style={styles.cell}>des Mannes</Text>
             <Text style={styles.cell}>der Frau</Text>
             <Text style={styles.cell}>des Kindes</Text>
             <Text style={styles.cell}>der Kinder</Text>
           </View>
           <View style={styles.row}>
-            <Text style={styles.cell}>Unbestimmt</Text>
+            <Text style={styles.cell}>{t.indefinite}</Text>
             <Text style={styles.cell}>eines Mannes</Text>
             <Text style={styles.cell}>einer Frau</Text>
             <Text style={styles.cell}>eines Kindes</Text>
@@ -132,6 +142,7 @@ function getStyles(theme) {
       borderColor: theme.border,
       borderRadius: 10,
       overflow: "hidden",
+      direction: 'ltr',
     },
     rowHeader: {
       flexDirection: "row",

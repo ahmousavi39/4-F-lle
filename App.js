@@ -5,35 +5,27 @@ import { Provider } from 'react-redux';
 import { Akkusativ,Home, Dativ, Genitiv, Nominativ, Random, Repeat, Retry, RightHeaderHome, RightHeader, Info, Settings, LeftHeader, AppInitializer } from './app/components';
 import { store } from './app/store';
 import { ThemeProvider, useTheme } from './app/theme';
+import { useTranslation } from './app/i18n/useTranslation';
 
 const Stack = createNativeStackNavigator();
 
 function ThemedApp() {
   const { theme } = useTheme();
+  const t = useTranslation();
   const navigationRef = React.useRef();
 
   return (
     <AppInitializer>
       <NavigationContainer ref={navigationRef}>
-        <Stack.Navigator
-          // screenOptions={{
-          //   headerStyle: {
-          //     backgroundColor: theme.headerBackground,
-          //   },
-          //   headerTitleStyle: {
-          //     color: theme.headerTitle,
-          //   },
-          //   headerTintColor: theme.headerTitle,
-          // }}
-        >
+        <Stack.Navigator>
           <Stack.Screen 
             name="Home" 
             component={Home} 
             options={{
-              title: "Die vier Fälle",
+              title: t.appTitle,
               headerRight: () => (<RightHeaderHome />),
-                 headerTintColor: theme.headerTitle,
-                    headerStyle: { backgroundColor: theme.headerBackground },
+              headerTintColor: theme.headerTitle,
+              headerStyle: { backgroundColor: theme.headerBackground },
             }}
           />
           <Stack.Screen 
@@ -42,8 +34,9 @@ function ThemedApp() {
             options={{
               headerRight: () => (<RightHeader />),
               headerBackVisible: true,
-              headerTitleAlign: "center",   headerTintColor: theme.headerTitle,
-                    headerStyle: { backgroundColor: theme.headerBackground },
+              headerTitleAlign: "center",
+              headerTintColor: theme.headerTitle,
+              headerStyle: { backgroundColor: theme.headerBackground },
             }}
           />
           <Stack.Screen 
@@ -52,8 +45,9 @@ function ThemedApp() {
             options={{
               headerRight: () => (<RightHeader />),
               headerBackVisible: true,
-              headerTitleAlign: "center",   headerTintColor: theme.headerTitle,
-                    headerStyle: { backgroundColor: theme.headerBackground },
+              headerTitleAlign: "center",
+              headerTintColor: theme.headerTitle,
+              headerStyle: { backgroundColor: theme.headerBackground },
             }}
           />
           <Stack.Screen 
@@ -62,8 +56,9 @@ function ThemedApp() {
             options={{
               headerRight: () => (<RightHeader />),
               headerBackVisible: true,
-              headerTitleAlign: "center",   headerTintColor: theme.headerTitle,
-                    headerStyle: { backgroundColor: theme.headerBackground },
+              headerTitleAlign: "center",
+              headerTintColor: theme.headerTitle,
+              headerStyle: { backgroundColor: theme.headerBackground },
             }}
           />
           <Stack.Screen 
@@ -72,57 +67,63 @@ function ThemedApp() {
             options={{
               headerRight: () => (<RightHeader />),
               headerBackVisible: true,
-              headerTitleAlign: "center",   headerTintColor: theme.headerTitle,
-                    headerStyle: { backgroundColor: theme.headerBackground },
+              headerTitleAlign: "center",
+              headerTintColor: theme.headerTitle,
+              headerStyle: { backgroundColor: theme.headerBackground },
             }}
           />
           <Stack.Screen 
             name="Random" 
             component={Random} 
             options={{
-              title: 'Random Mix',
+              title: t.randomMix,
               headerRight: () => (<RightHeader />),
               headerBackVisible: true,
-              headerTitleAlign: "center",   headerTintColor: theme.headerTitle,
-                    headerStyle: { backgroundColor: theme.headerBackground },
+              headerTitleAlign: "center",
+              headerTintColor: theme.headerTitle,
+              headerStyle: { backgroundColor: theme.headerBackground },
             }}
           />
           <Stack.Screen 
             name="Repeat" 
             component={Repeat} 
             options={{
-              title: 'Wiederholung',
+              title: t.repeatScreenTitle,
               headerRight: () => (<RightHeader />),
               headerBackVisible: true,
-              headerTitleAlign: "center",   headerTintColor: theme.headerTitle,
-                    headerStyle: { backgroundColor: theme.headerBackground },
+              headerTitleAlign: "center",
+              headerTintColor: theme.headerTitle,
+              headerStyle: { backgroundColor: theme.headerBackground },
             }}
           />
           <Stack.Screen 
             name="Retry" 
             component={Retry} 
             options={{
-              title: 'Nochmals versuchen',
+              title: t.retryScreenTitle,
               headerRight: () => (<RightHeader />),
               headerBackVisible: true,
-              headerTitleAlign: "center",   headerTintColor: theme.headerTitle,
-                    headerStyle: { backgroundColor: theme.headerBackground },
+              headerTitleAlign: "center",
+              headerTintColor: theme.headerTitle,
+              headerStyle: { backgroundColor: theme.headerBackground },
             }}
           />
           <Stack.Screen 
             name="Info" 
             component={Info} 
             options={{
-              title: 'Info',   headerTintColor: theme.headerTitle,
-                    headerStyle: { backgroundColor: theme.headerBackground },
+              title: t.infoScreenTitle,
+              headerTintColor: theme.headerTitle,
+              headerStyle: { backgroundColor: theme.headerBackground },
             }}
           />
           <Stack.Screen 
             name="Settings" 
             component={Settings} 
             options={{
-              title: 'Einstellungen',   headerTintColor: theme.headerTitle,
-                    headerStyle: { backgroundColor: theme.headerBackground },
+              title: t.settingsScreenTitle,
+              headerTintColor: theme.headerTitle,
+              headerStyle: { backgroundColor: theme.headerBackground },
             }}
           />
         </Stack.Navigator>

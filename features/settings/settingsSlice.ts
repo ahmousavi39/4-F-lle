@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { getAllKeys, getItem, putItem, removeItem } from '../../app/services/AsyncStorage';
 import type { RootState } from '../../app/store'
+import { SUPPORTED_LOCALES, Locale } from '../../app/i18n/translations';
 
 
 interface settingsState {
@@ -13,13 +14,25 @@ const initialState: settingsState = {
     soundEnabled: true
 }
 
+/** Detects the device locale and maps it to a supported UI language code. */
+const detectDeviceLanguage = (): Locale => {
+    try {
+        const locale = Intl.DateTimeFormat().resolvedOptions().locale;
+        const code = locale.split('-')[0].toLowerCase() as Locale;
+        return SUPPORTED_LOCALES.includes(code) ? code : 'en';
+    } catch {
+        return 'en';
+    }
+};
+
 export const loadLanguage = createAsyncThunk('language/loadLanguage', async () => {
     if ((await getAllKeys()).includes("language")) {
         const language = await getItem('language');
         return language;
     } else {
-        await putItem("language", {key: "en"});
-        return {key: "en"};
+        const detectedKey = detectDeviceLanguage();
+        await putItem("language", {key: detectedKey});
+        return {key: detectedKey};
     }
 });
 

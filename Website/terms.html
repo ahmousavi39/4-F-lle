@@ -1,270 +1,402 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nutzungsbedingungen - 4 Fälle App</title>
+    <title>Terms of Use - 4 Fälle</title>
     <link rel="icon" href="icon.png" type="image/png">
-    <!-- <link rel="apple-touch-icon" href="icon.png"> -->
+    <meta name="description" content="Terms of Use for 4 Fälle - German Grammar Learning App">
     <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             line-height: 1.6;
-            margin: 0;
-            padding: 20px;
-            background-color: #f5f5f5;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: #333;
+            min-height: 100vh;
+            padding: 20px;
         }
+
         .hero {
-            max-width: 800px;
-            margin: 30px auto 0;
             text-align: center;
-        }
-        .hero .logo {
-            width: 96px;
-            height: 96px;
-            border-radius: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        .download-btn {
-            display: inline-block;
-            margin-top: 12px;
-            padding: 10px 16px;
-            background: #e74c3c;
-            color: #fff;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .download-btn:hover { background: #cf4335; }
-        .appstore-badge img { height: 44px; }
-        .container {
+            margin: 30px auto;
             max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
+
+        .hero .logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: white;
+            padding: 6px;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 32px;
+            margin-top: 16px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
         h1 {
             color: #2c3e50;
-            text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 3px solid #e74c3c;
-            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
         }
+
         h2 {
-            color: #34495e;
-            margin-top: 30px;
-            margin-bottom: 15px;
+            color: #667eea;
+            margin-top: 32px;
+            margin-bottom: 12px;
+            font-size: 22px;
         }
+
         h3 {
-            color: #7f8c8d;
+            color: #34495e;
             margin-top: 20px;
             margin-bottom: 10px;
+            font-size: 18px;
         }
-        .last-updated {
-            text-align: center;
-            color: #7f8c8d;
-            font-style: italic;
-            margin-bottom: 30px;
+
+        .meta-info {
+            background: #f0f4ff;
+            padding: 16px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 24px;
+            border-radius: 4px;
         }
-        .contact-info {
-            background: #ecf0f1;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 20px 0;
+
+        .meta-info p {
+            margin: 5px 0;
+            font-weight: 600;
         }
+
         ul {
-            margin: 10px 0;
-            padding-left: 20px;
+            padding-left: 24px;
+            margin: 12px 0;
         }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin: 12px 0;
+        }
+
         .highlight {
-            background: #fdf2e9;
-            padding: 15px;
-            border-left: 4px solid #e74c3c;
-            margin: 15px 0;
+            background: #fff3cd;
+            padding: 16px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+            border-radius: 4px;
         }
-        .price-info {
-            background: #e8f8f5;
-            padding: 15px;
-            border-left: 4px solid #27ae60;
-            margin: 15px 0;
+
+        .contact-info {
+            background: #d4edda;
+            padding: 20px;
+            border-left: 4px solid #28a745;
+            margin: 32px 0;
+            border-radius: 4px;
+        }
+
+        .footer {
             text-align: center;
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            font-weight: 600;
         }
-        .warning {
-            background: #fadbd8;
-            padding: 15px;
-            border-left: 4px solid #e74c3c;
-            margin: 15px 0;
+
+        .back-link {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .back-link a {
+            display: inline-block;
+            padding: 10px 24px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-link a:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        strong {
+            color: #2c3e50;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 24px;
+            }
         }
     </style>
 </head>
+
 <body>
     <div class="hero">
         <img src="icon.png" alt="4 Fälle App Logo" class="logo">
-        <!-- <a class="appstore-badge" href="https://apps.apple.com/us/app/die-vier-f%C3%A4lle/id6749650574" target="_blank" rel="noopener">
-            <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store">
-        </a> -->
+        <h1>Terms of Use</h1>
     </div>
     <div class="container">
-        <h1>📋 Nutzungsbedingungen</h1>
-        <h2>4 Fälle - Deutsche Grammatik App</h2>
+        <h1>Terms of Use for 4 Fälle</h1>
+
+        <div class="meta-info">
+            <p><strong>Effective Date:</strong> January 17, 2026</p>
+            <p><strong>Last Updated:</strong> January 17, 2026</p>
+        </div>
+
+        <h2>1. Introduction</h2>
+        <p>Welcome to <strong>4 Fälle</strong> (\"we,\" \"our,\" or \"us\"). These Terms of Use (\"Terms\") govern your use of our German grammar learning mobile application (the \"App\"). By downloading, installing, or using the App, you agree to be bound by these Terms. If you do not agree to these Terms, please do not use the App.</p>
+
+        <h2>2. License Grant</h2>
+        <p>Subject to these Terms and your payment of the one-time purchase price, we grant you a limited, non-exclusive, non-transferable, revocable license to download, install, and use the App on devices you own or control for your personal, non-commercial use.</p>
+        <p>This license includes:</p>
+        <ul>
+            <li>Unlimited personal use of all app features</li>
+            <li>Access on devices linked to your app store account</li>
+            <li>All future updates and improvements at no additional cost</li>
+        </ul>
+
+        <h2>3. Pricing and Purchase</h2>
+        <p><strong>4 Fälle</strong> is offered as a <strong>one-time purchase for €4.99</strong>. This is not a subscription.</p>
         
-        <div class="last-updated">
-            Letzte Aktualisierung: 10. August 2025
-        </div>
-
-        <div class="price-info">
-            <strong>🏷️ Einmaliger Kaufpreis: €4,99</strong><br>
-            Verfügbar im Apple App Store und Google Play Store<br>
-            Keine versteckten Kosten • Keine Abonnements • Keine In-App-Käufe
-        </div>
-
-        <h2>1. Geltungsbereich</h2>
-        <p>Diese Nutzungsbedingungen regeln die Nutzung der App "4 Fälle" (nachfolgend "App" genannt). Durch den Download, die Installation oder die Nutzung der App stimmen Sie diesen Bedingungen zu.</p>
-
-        <h2>2. Vertragspartner</h2>
-        <div class="contact-info">
-            <strong>App-Entwickler:</strong> Amir Hossain Mousvai<br>
-            <strong>E-Mail:</strong> a.h.mousavi39official@gmail.com<br>
-            <strong>Adresse:</strong> Hauptstr. 4, Weilrod
-        </div>
-
-        <h2>3. Lizenz und Nutzungsrechte</h2>
-        <h3>3.1 Einmaliger Kauf</h3>
-        <p>Durch den Kauf der App für €4,99 erhalten Sie:</p>
-        <ul>
-            <li>Eine <strong>nicht-exklusive, nicht-übertragbare Lizenz</strong> zur Nutzung der App</li>
-            <li><strong>Lebenslange Nutzung</strong> ohne weitere Kosten</li>
-            <li>Zugang zu allen aktuellen und zukünftigen Features</li>
-            <li>Kostenlose Updates</li>
-        </ul>
-
-        <h3>3.2 Erlaubte Nutzung</h3>
-        <p>Sie dürfen die App:</p>
-        <ul>
-            <li>Auf Ihren persönlichen Geräten installieren und nutzen</li>
-            <li>Für private Lernzwecke verwenden</li>
-            <li>Im Bildungsbereich (Schulen, Universitäten) einsetzen</li>
-        </ul>
-
-        <h3>3.3 Verbotene Nutzung</h3>
-        <div class="warning">
-            <strong>Nicht erlaubt ist:</strong>
+        <div class="highlight">
+            <p><strong>What Your Purchase Includes:</strong></p>
             <ul>
-                <li>Verkauf, Vermietung oder Weitergabe der App</li>
-                <li>Reverse Engineering oder Dekompilierung</li>
-                <li>Entfernung von Urheberrechtshinweisen</li>
-                <li>Kommerzielle Weiterverbreitung</li>
-                <li>Erstellung von abgeleiteten Werken</li>
+                <li><strong>Lifetime Access:</strong> Once purchased, the app is yours forever</li>
+                <li><strong>All Features:</strong> Complete access to all four German cases (Nominativ, Akkusativ, Dativ, Genitiv)</li>
+                <li><strong>All Content:</strong> Comprehensive exercises, explanations, and practice materials</li>
+                <li><strong>Future Updates:</strong> All new features, improvements, and content updates at no extra charge</li>
+                <li><strong>No Subscriptions:</strong> No recurring charges, no hidden fees, no in-app purchases</li>
+                <li><strong>Multi-Device:</strong> Use on all devices connected to your Apple or Google account</li>
             </ul>
         </div>
 
-        <h2>4. Kaufbedingungen</h2>
-        <h3>4.1 Preis</h3>
-        <p>Der Kaufpreis beträgt <strong>€4,99 (einmalig)</strong> und wird über den jeweiligen App Store abgerechnet.</p>
+        <p>All payment processing is handled securely by the Apple App Store or Google Play Store. We do not process payments directly or store your payment information. Your purchase is subject to the applicable app store's terms and conditions.</p>
 
-        <h3>4.2 Zahlungsabwicklung</h3>
-        <p>Die Zahlungsabwicklung erfolgt ausschließlich über:</p>
+        <h3>Refund Policy</h3>
+        <p>Refunds are handled by Apple or Google according to their respective refund policies. We do not have direct control over refunds. If you have issues with the app, please contact us first so we can help resolve any problems.</p>
+
+        <h2>4. User Account and Responsibilities</h2>
+        <p>You are responsible for:</p>
         <ul>
-            <li><strong>Apple App Store</strong> (iOS-Geräte)</li>
-            <li><strong>Google Play Store</strong> (Android-Geräte)</li>
+            <li>Maintaining the confidentiality of your app store account credentials</li>
+            <li>All activities that occur under your account</li>
+            <li>Ensuring your use complies with applicable laws and these Terms</li>
+            <li>Providing accurate information if you contact us for support</li>
+            <li>Keeping your device and app updated for optimal performance</li>
         </ul>
 
-        <h3>4.3 Rückgabe und Erstattung</h3>
-        <p>Rückgaben und Erstattungen richten sich nach den Richtlinien der jeweiligen App Stores:</p>
+        <h2>5. Acceptable Use</h2>
+        <p>You agree to use the App only for lawful purposes and in accordance with these Terms. You may not:</p>
         <ul>
-            <li><strong>Apple:</strong> 14 Tage Rückgaberecht nach den Apple-Bedingungen</li>
-            <li><strong>Google:</strong> 48 Stunden Rückgaberecht nach den Google Play-Bedingungen</li>
+            <li><strong>Violate Laws:</strong> Use the app in any way that violates applicable laws or regulations</li>
+            <li><strong>Share Account:</strong> Share your app store credentials to give others unauthorized access</li>
+            <li><strong>Reverse Engineer:</strong> Attempt to decompile, reverse engineer, or hack the App</li>
+            <li><strong>Commercial Use:</strong> Use the App for commercial purposes without written permission</li>
+            <li><strong>Redistribute:</strong> Copy, redistribute, or resell the App or its content</li>
+            <li><strong>Interfere:</strong> Interfere with or disrupt the App's functionality or servers</li>
+            <li><strong>Extract Content:</strong> Systematically extract or copy content for unauthorized use</li>
         </ul>
 
-        <h2>5. Verfügbarkeit und Updates</h2>
-        <h3>5.1 Systemanforderungen</h3>
-        <p>Die App ist kompatibel mit:</p>
+        <h2>6. Content and Intellectual Property</h2>
+
+        <h3>Our Content</h3>
+        <p>The App and all of its content, including but not limited to:</p>
         <ul>
-            <li><strong>iOS:</strong> Version 12.0 oder höher</li>
-            <li><strong>Android:</strong> Version 6.0 (API Level 23) oder höher</li>
+            <li>German grammar exercises and educational materials</li>
+            <li>Text, explanations, and example sentences</li>
+            <li>Graphics, user interface, and design</li>
+            <li>Audio pronunciation files</li>
+            <li>Software code and algorithms</li>
+        </ul>
+        <p>...are owned by us or our licensors and are protected by copyright, trademark, and other intellectual property laws. All rights not expressly granted in these Terms are reserved.</p>
+
+        <h3>Your Learning Data</h3>
+        <p>You retain ownership of your learning progress, notes, and preferences created within the App. This data is stored locally on your device. By using the App, you grant us a limited license to store minimal data (such as purchase verification) necessary to provide the service.</p>
+
+        <h2>7. Privacy and Data Protection</h2>
+        <p>Your privacy is important to us. Please review our <a href="policy.html">Privacy Policy</a> to understand how we collect, use, and protect your information.</p>
+        <p>Key points:</p>
+        <ul>
+            <li>Your learning data is stored locally on your device</li>
+            <li>We store only minimal purchase verification information</li>
+            <li>We do not sell or share your personal information</li>
+            <li>We comply with GDPR and other applicable privacy laws</li>
         </ul>
 
-        <h3>5.2 Updates</h3>
-        <p>Wir stellen kostenlose Updates zur Verfügung, die:</p>
+        <h2>8. App Store Terms</h2>
+        <p>For users who download the App through the Apple App Store or Google Play Store:</p>
         <ul>
-            <li>Neue Features hinzufügen können</li>
-            <li>Fehler beheben</li>
-            <li>Die Leistung verbessern</li>
-            <li>Sicherheitsupdates enthalten</li>
+            <li>These Terms are between you and us, not Apple or Google</li>
+            <li>Apple and Google are not responsible for the App or its content</li>
+            <li>Your use is also subject to the app store's terms and conditions</li>
+            <li>Apple and Google have no obligation to provide support or maintenance</li>
+            <li>In case of warranty issues, contact us, not the app store</li>
+            <li>Apple and Google are third-party beneficiaries of these Terms</li>
         </ul>
 
-        <h2>6. Haftungsausschluss</h2>
-        <h3>6.1 Gewährleistung</h3>
-        <p>Die App wird "wie besehen" zur Verfügung gestellt. Wir übernehmen keine Gewährleistung für:</p>
+        <h2>9. Disclaimers and Limitations</h2>
+
+        <h3>Educational Purpose</h3>
+        <p><strong>4 Fälle</strong> is designed as an educational tool for learning German grammar. While we strive for accuracy:</p>
         <ul>
-            <li>Ununterbrochene Verfügbarkeit</li>
-            <li>Fehlerfreie Funktionalität</li>
-            <li>Kompatibilität mit allen Geräten</li>
+            <li>The App is a learning aid and should not be your only source for grammar instruction</li>
+            <li>We do not guarantee specific learning outcomes or exam success</li>
+            <li>Educational effectiveness varies by individual learning style and commitment</li>
         </ul>
 
-        <h3>6.2 Haftungsbeschränkung</h3>
-        <p>Unsere Haftung ist beschränkt auf den Kaufpreis der App (€4,99), außer bei:</p>
+        <h3>Service Availability</h3>
+        <p>The App is provided "AS IS" and "AS AVAILABLE" without warranties of any kind, either express or implied. We do not guarantee:</p>
         <ul>
-            <li>Vorsätzlichem oder grob fahrlässigem Verhalten</li>
-            <li>Schäden an Leben, Körper oder Gesundheit</li>
-            <li>Verletzung wesentlicher Vertragspflichten</li>
+            <li>Continuous, uninterrupted, or error-free operation</li>
+            <li>Complete accuracy, reliability, or currentness of content</li>
+            <li>Freedom from bugs, viruses, or other harmful components</li>
+            <li>Compatibility with all devices, operating systems, or future OS updates</li>
+            <li>That the app will meet your specific educational needs</li>
         </ul>
 
-        <h2>7. Geistiges Eigentum</h2>
-        <p>Alle Rechte an der App, einschließlich:</p>
+        <h3>Limitation of Liability</h3>
+        <p>To the maximum extent permitted by applicable law, we shall not be liable for any:</p>
         <ul>
-            <li>Programmcode</li>
-            <li>Design und Benutzeroberfläche</li>
-            <li>Lerninhalte und Übungen</li>
-            <li>Texte und Erklärungen</li>
-            <li>Grafiken und Icons</li>
+            <li>Indirect, incidental, special, consequential, or punitive damages</li>
+            <li>Loss of profits, data, use, goodwill, or other intangible losses</li>
+            <li>Damages resulting from your use or inability to use the App</li>
+            <li>Unauthorized access to or alteration of your data</li>
+            <li>Third-party content or conduct</li>
+            <li>Any other matter relating to the App</li>
         </ul>
-        <p>bleiben beim Entwickler und sind urheberrechtlich geschützt.</p>
+        <p>Some jurisdictions do not allow the exclusion of certain warranties or limitation of liability, so these limitations may not apply to you.</p>
 
-        <h2>8. Datenschutz</h2>
-        <div class="highlight">
-            <strong>Wichtig:</strong> Diese App sammelt keine persönlichen Daten und funktioniert vollständig offline. Weitere Informationen finden Sie in unserer <a href="privacy-policy.html">Datenschutzerklärung</a>.
-        </div>
-
-        <h2>9. App Store Bedingungen</h2>
-        <p>Zusätzlich zu diesen Bedingungen gelten die Nutzungsbedingungen der jeweiligen App Stores:</p>
+        <h2>10. Termination</h2>
+        <p>We reserve the right to terminate or suspend your access to the App at any time, with or without notice, for:</p>
         <ul>
-            <li><strong>Apple App Store:</strong> Apple Media Services Terms and Conditions</li>
-            <li><strong>Google Play Store:</strong> Google Play Terms of Service</li>
+            <li>Violations of these Terms</li>
+            <li>Fraudulent or illegal activities</li>
+            <li>Abuse of the app or attempts to hack/reverse engineer</li>
+            <li>Chargebacks or payment disputes determined to be fraudulent</li>
+            <li>Technical, legal, or business reasons</li>
         </ul>
-
-        <h2>10. Kündigung</h2>
-        <p>Diese Lizenz endet automatisch, wenn Sie:</p>
+        <p>Upon termination:</p>
         <ul>
-            <li>Die App von Ihrem Gerät löschen</li>
-            <li>Gegen diese Nutzungsbedingungen verstoßen</li>
+            <li>Your license to use the App immediately ceases</li>
+            <li>You must delete the App from all your devices</li>
+            <li>Provisions of these Terms that by their nature should survive (disclaimers, liability limitations, governing law) remain in effect</li>
+            <li>Termination does not entitle you to a refund unless required by law</li>
         </ul>
 
-        <h2>11. Anwendbares Recht</h2>
-        <p>Für diese Nutzungsbedingungen gilt deutsches Recht unter Ausschluss des UN-Kaufrechts.</p>
+        <h2>11. Updates and Modifications</h2>
 
-        <h2>12. Streitbeilegung</h2>
-        <p>Bei Streitigkeiten ist der Gerichtsstand Hochtaunus. Für Verbraucher gilt der gesetzliche Gerichtsstand.</p>
+        <h3>App Updates</h3>
+        <p>We continuously improve <strong>4 Fälle</strong> to provide you with the best learning experience. We may:</p>
+        <ul>
+            <li>Release updates with new features, content, or improvements</li>
+            <li>Fix bugs and enhance performance</li>
+            <li>Modify or discontinue certain features</li>
+            <li>Require updates for continued use</li>
+        </ul>
+        <p>All updates are provided at no additional cost as part of your one-time purchase.</p>
 
-        <h2>13. Salvatorische Klausel</h2>
-        <p>Sollten einzelne Bestimmungen unwirksam sein, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.</p>
+        <h3>Terms Changes</h3>
+        <p>We may modify these Terms from time to time. When we make changes:</p>
+        <ul>
+            <li>We will update the "Last Updated" date at the top</li>
+            <li>We will notify you of material changes through the App or via email</li>
+            <li>Changes become effective immediately upon posting unless otherwise stated</li>
+            <li>Continued use of the App after changes constitutes acceptance of the new Terms</li>
+        </ul>
+        <p>If you don't agree with the changes, you must stop using the App.</p>
 
-        <h2>14. Änderungen der Nutzungsbedingungen</h2>
-        <p>Wir behalten uns vor, diese Bedingungen zu ändern. Über wesentliche Änderungen werden Sie durch App-Updates informiert.</p>
+        <h2>12. Governing Law and Disputes</h2>
+        <p>These Terms are governed by and construed in accordance with the laws of <strong>Germany</strong>, without regard to its conflict of law provisions.</p>
+        
+        <h3>Dispute Resolution</h3>
+        <p>In the event of any dispute, controversy, or claim arising from these Terms:</p>
+        <ul>
+            <li><strong>Informal Resolution:</strong> Contact us first at mail@ahmousavi.com to resolve the matter informally</li>
+            <li><strong>Mediation:</strong> If informal resolution fails, we agree to attempt mediation before litigation</li>
+            <li><strong>Jurisdiction:</strong> Any legal action must be brought in the courts located in Germany</li>
+            <li><strong>Language:</strong> Legal proceedings may be conducted in German or English</li>
+        </ul>
 
-        <h2>15. Kontakt</h2>
-        <p>Bei Fragen zu diesen Nutzungsbedingungen kontaktieren Sie uns:</p>
+        <h3>EU Consumer Rights</h3>
+        <p>If you are a consumer in the European Union, you also have the benefit of mandatory consumer protection laws in your country of residence, and nothing in these Terms affects your statutory rights as a consumer.</p>
+
+        <h2>13. Severability</h2>
+        <p>If any provision of these Terms is found to be invalid, illegal, or unenforceable by a court of competent jurisdiction:</p>
+        <ul>
+            <li>That provision shall be modified to the minimum extent necessary to make it valid and enforceable</li>
+            <li>If modification is not possible, the provision shall be severed from these Terms</li>
+            <li>The remaining provisions will continue in full force and effect</li>
+        </ul>
+
+        <h2>14. Entire Agreement</h2>
+        <p>These Terms, together with our Privacy Policy, constitute the entire agreement between you and us regarding the use of the App and supersede all prior or contemporaneous understandings and agreements, whether written or oral.</p>
+
         <div class="contact-info">
-            <strong>E-Mail:</strong> a.h.mousavi39official@gmail.com<br>
-            <strong>Betreff:</strong> "Nutzungsbedingungen - 4 Fälle App"
+            <h2>15. Contact Information</h2>
+            <p>For questions, concerns, or support regarding these Terms or the App, please contact us:</p>
+            <p>
+                <strong>Email:</strong> mail@ahmousavi.com<br>
+                <strong>Address:</strong> Hauptstr. 4, 61276 Weilrod, Germany<br>
+                <strong>Phone:</strong> +49 15753674255
+            </p>
+            <p>We aim to respond to all inquiries within 48 hours during business days.</p>
         </div>
 
-        <div class="highlight">
-            <strong>Vielen Dank</strong> für den Kauf unserer App! Wir wünschen Ihnen viel Erfolg beim Erlernen der deutschen Grammatik. 🇩🇪📚
+        <div class="footer">
+            <p><strong>Thank you for using 4 Fälle!</strong></p>
+            <p>We're committed to helping you master German grammar.</p>
+        </div>
+        
+        <hr style="margin: 32px 0 20px; border: none; border-top: 2px solid #e0e0e0;">
+        <p style="text-align: center; color: #666; font-size: 14px; margin-bottom: 20px;">
+            © 2026 4 Fälle. All rights reserved.
+        </p>
+        
+        <div class="back-link">
+            <a href="index.html">← Back to Home</a>
         </div>
     </div>
 </body>
+
 </html>

@@ -189,10 +189,10 @@ export const TappableQuestion: React.FC<TappableQuestionProps> = ({
     setSelectedWord('');
     setTranslation('');
     setIsLoading(false);
-    setModalPos({ left: 0, top: 0, triangleLeft: 0 });
 
     setTimeout(() => {
       setIsClosing(false);
+      setModalPos({ left: 0, top: 0, triangleLeft: 0 });
     }, 300);
   };
 
